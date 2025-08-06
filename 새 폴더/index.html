@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPS 술래잡기 게임</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="login">
+    <input id="roomCode" placeholder="방 코드 입력" />
+    <input id="nickname" placeholder="닉네임" />
+    <select id="role">
+      <option value="runner">도망자</option>
+      <option value="tagger">술래</option>
+    </select>
+    <button id="joinBtn">입장하기</button>
+  </div>
+
+  <div id="game" style="display:none;">
+    <div id="header">
+      <span id="roundTimer">00:00</span>
+      <button id="rulesBtn">게임 규칙 보기</button>
+    </div>
+    <div id="map"></div>
+    <div id="scoreboard"></div>
+    <div id="chatBox"></div>
+    <button id="addPointBtn">포인트 추가</button>
+  </div>
+
+  <div id="rulesModal" style="display:none;">
+    <h2>게임 규칙</h2>
+    <p>
+      도망자는 목표 지점에 도달하면 포인트를 얻고,<br />
+      술래는 도망자가 30미터 이내로 접근하면 잡을 수 있습니다.<br />
+      실내 출입은 금지되어 있습니다.<br />
+      게임은 라운드 단위로 진행되며 타이머가 작동합니다.
+    </p>
+    <button id="closeRulesBtn">닫기</button>
+  </div>
+</body>
+</html>
